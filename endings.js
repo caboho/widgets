@@ -4,7 +4,7 @@
   // look change is a snippet edit, not a release. Defaults keep the v1.11.0 look: the ℹ️ row's sans at 14 px.
   // All lines: --en-font, --en-size, --en-line, --en-weight, --en-color, --en-link.
   // One line: --en-<kind>-font, -size, -weight, -color, kind = set, paused, ask, done, still, info.
-  // Spacing: --en-gap-done (under ☑️ Done, 8px), --en-gap-set (above ✅ after the ℹ️ row, 12px).
+  // Spacing: --en-gap-done (under ☑️ Done by Claude, 8px), --en-gap-set (above ✅ after the ℹ️ row, 12px).
   function S(k) {
     function v(n, d) { return "var(--en-" + k + "-" + n + ",var(--en-" + n + "," + d + "))"; }
     return "margin:0;font-family:" + v("font", "inherit") + ";font-size:" + v("size", "14px") + ";line-height:var(--en-line,1.6);font-weight:" + v("weight", "400") + ";color:" + v("color", "var(--text-primary)");
@@ -26,7 +26,7 @@
     var p = m && l[1].indexOf(m[1] + " · ") !== 0 ? m[1] + " · " + l[1] : l[1];
     return '<a href="#" data-p="' + esc(p) + '" style="' + A + '">' + lab + "</a>";
   }
-  function done(d) { return d ? '<p style="' + S("done") + ';margin:0 0 var(--en-gap-done,8px)">☑️ Done</p>' : ""; }
+  function done(d) { return d ? '<p style="' + S("done") + ';margin:0 0 var(--en-gap-done,8px)">☑️ Done by Claude</p>' : ""; }
   function ask(D) {
     var ps = (D.a || []).map(function (parts, i) {
       var html = parts.map(function (x) { return typeof x === "string" ? esc(x) : link(x); }).join("");
